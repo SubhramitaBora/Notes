@@ -1,0 +1,115 @@
+HYDRA — WEIGHT-SPACE PROGRAMMING RESEARCH REPORT
+9 December 2026 | Manager review | Gemma 4 E4B MLX, local 8 GB MacBook Pro
+
+EXECUTIVE CONCLUSION
+Implemented and tested gradient-free reversible weight changes, objective evaluation,
+internal activation tracing and targeted causal interventions. The tested MLP
+interventions shifted internal token preferences but did not correct generated
+answers. No new permanent weight correction is recommended. System-level response
+latency reduction was measured separately; it is not demonstrated weight-edit gain.
+All measurements below are from the previously reported local runs and screenshots,
+not independent reruns or invented values.
+
+1. MODEL AND EXPERIMENTAL SETUP
+42 language layers; 2,770 parameter tensors observed.
+Inspected language MLP down_proj modules use 8-bit affine quantization, group size 64
+(logical 2560 x 10240, packed uint32 2560 x 2560), despite the 4-bit package label.
+All experiments local, no gradients or external LLMs. Original checkpoint preserved.
+
+2. EARLIER WEIGHT EDIT — HYDRA-100
+Reversible normalization adjustment: layer 0 q_norm weight[0], requested delta -0.02.
+Development accuracy: 56/60 (93.33%) -> 57/60 (95.00%), +1.67 percentage points.
+Held-out accuracy: 38/40 (95.00%) -> 38/40 (95.00%), no gain.
+This is not evidence of general reasoning improvement.
+
+3. SYSTEM PERFORMANCE — EXPERIMENT 11P
+20 questions x 3 repetitions per configuration.
+Metric                         Baseline P0    Combined P3       Change
+Median latency                  9.2703 s       2.4969 s          73.07% lower
+P95 latency                     9.8852 s       2.8746 s          70.92% lower
+Average output tokens           255.70         66.00             74.19% lower
+Speedup                         1.00x          3.71x
+Token throughput                27.36          26.44 tokens/s    3.37% lower
+Time to first text              0.1900 s       0.2617 s          37.74% higher
+Peak MLX memory                 6719.21 MiB    6727.36 MiB       0.12% higher
+Token limit hits                57/60          0/60
+Concise prompting alone: 2.5393 s median; patch alone: 9.2757 s median.
+The response-latency reduction was predominantly explained by shorter generations.
+Semantic answer quality has not been established for those comparisons.
+
+4. GENUINE FAILURE BENCHMARK — EXPERIMENT 11Q
+30 development cases, 15 evidence-sufficient and 15 evidence-insufficient cases;
+20 reserved held-out cases in this benchmark have not been used by 11R/11R.1/11R.2.
+Identical prompts and generation settings in original vs existing normalization patch.
+Metric                          Original       Old patch
+Exact-answer accuracy           16/30          16/30
+Strict accuracy                 53.33%         53.33%
+Unsupported certainty           5/15           5/15 (33.33% of underdetermined cases)
+Incorrect numerical answers     7              7
+Unnecessary abstentions         2              2
+Unparsed answers                0              0
+Median latency                  0.229 s        0.235 s (rounded)
+Median latency reduction: -2.784% (patch was slower; reported unrounded computation).
+Unsupported certainty is an objective proxy for evidence grounding on these tasks,
+not a measurement of general free-form hallucination rate.
+
+5. FAILURE TRACING AND CAUSAL SCREEN — 11Q TRACE / 11R
+14/14 candidate errors captured at replayed token divergence across all 42 layers.
+Observed first-token margins ranged from -8.75 to -1.75; wrong branch preferred.
+These are teacher-forced replays, not the original generation's recorded trace.
+Leave-one-pair-out rank-one output interventions were tested against directional controls.
+Layer    Target gain    Reverse gain    Permuted gain
+23       +0.825         -0.700          -0.100
+25       +0.675         -0.600          -0.075
+29       +0.575         -0.425          +0.175
+No target status flips in these checks. Internal association/influence is not proof
+that these layers are the root cause of general hallucination.
+
+6. INTERVENTION STRENGTH SWEEP — 11R.1
+Layer   Strength 0.5   Strength 1   Strength 1.5   Strength 2
+23      +0.825         +1.650       +2.525         +3.925
+25      +0.675         +1.425       +2.350         +3.475
+29      +0.575         +1.025       +1.500         +2.125
+Values are mean failure-token-margin gains, not accuracy percentage changes.
+Layer 25 and 29 strength 2 violated validity guards in 2 and 4 cases respectively.
+No margin sign flips reported. Full-answer trials at L23 strength 1 and L25
+strength 0.5: both 16/30 correct; unsupported certainty 5/15; no regression.
+No candidate passed the development correction gate.
+
+7. MULTI-LAYER INTERVENTIONS — 11R.2
+Configuration       Acc before    Acc after    Unsupported   Corrected   Regressed
+L29                 53.33%        53.33%       5 -> 5        0           0
+L23 + L25           53.33%        53.33%       5 -> 5        0           0
+L23 + L29           53.33%        53.33%       5 -> 5        0           0
+L25 + L29           53.33%        53.33%       5 -> 5        0           0
+L23 + L25 + L29      53.33%        53.33%       5 -> 5        0           0
+Each configuration: 30/30 valid, development gate False.
+Selected combination: None. Restoration PASS.
+No held-out access; no new permanent checkpoint weight edits.
+Close this specific intervention method with a negative research result.
+
+8. JIRA ACCEPTANCE RECOMMENDATIONS (not actual status updates)
+PDE-33961: Done as shown — setup and layer inspection.
+PDE-33963: Done as shown — reversible direct edits.
+PDE-33964: Ready for acceptance — layer/strength/combination tests completed.
+PDE-33965: Objective comparison framework completed; semantic automation unresolved.
+  Earlier local self-judge returned 34 invalid outputs and six other uncertainty
+  flags; 40/40 uncertain. If reliable semantic judging is required, keep open.
+PDE-33966: Objective benchmark complete for development; full free-form
+  hallucination reduction not established. Held-out comparison not yet done on 11Q.
+PDE-33969: Causal influence investigation complete for tested method;
+  root cause of incorrect answers not conclusively identified.
+PDE-33970: Targeted interventions tested; successful permanent correction not
+  achieved. Research-negative outcome, or blocked if acceptance requires improvement.
+PDE-33971: Report prepared; final unseen validation of a new corrected model cannot
+  occur because there is no eligible correction. Preserve reserved cases for future
+  candidate testing, or explicitly use them for a terminal old-patch comparison
+  and reserve a different unseen set for any future correction.
+PDE-33344: Manager acceptance required for research completion.
+
+9. RECOMMENDATION
+Do not increase intervention strengths further or combine more layers simply to
+produce a positive result. No new modified checkpoint is recommended. If a permanent
+reliability improvement remains mandatory, open a separate research hypothesis
+with independent development data and a fresh pre-registered validation plan.
+Maintain separate workstreams for inference efficiency and reliability.
