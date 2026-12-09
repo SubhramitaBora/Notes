@@ -1,0 +1,44 @@
+HYDRA WEIGHT-SPACE PROGRAMMING — PROGRESS AND CLOSURE PLAN
+As of 9 December 2026. Local Gemma 4 E4B MLX experiment on 8 GB MacBook.
+Results below are from previously reported experiments, not new measurements.
+
+PDE-33961 | Done (as shown in Jira)
+Local model setup completed; inspected 42 language layers and 2,770 parameter tensors.
+Inspected down projections use 8-bit affine quantization with group size 64 even though the model package is labelled 4-bit. Do not edit packed uint32 as ordinary float weights.
+
+PDE-33963 | Done (as shown in Jira)
+Implemented reversible in-memory weight updates, saved separate patch tensors and restored originals. No gradient descent; base checkpoint preserved.
+
+PDE-33964 | Ready for acceptance review
+Tested different layer normalization parameters and scalar adjustments; compared baseline and patched model. Experiment 10: development 56/60 (93.33%) to 57/60 (95.00%); held-out 38/40 (95.00%) in both conditions. No demonstrated held-out gain. Evidence: weight search and Hydra-100 reports.
+
+PDE-33965 | Framework implemented; acceptance review needed
+Implemented Python comparison harnesses, objective scoring, CSV/JSON/TXT reporting, checkpoint/resume and separate semantic review.
+Local self-judge yielded 34 invalid outputs, four disagreements, two other uncertainty flags; 40/40 uncertain. Do not treat that as zero model accuracy. Automated semantic evaluation remains unresolved. If acceptance includes reliable semantic grading, keep open.
+Evidence: experiment 11A.3 report, 11P comparison, 11Q scripts.
+
+PDE-33966 | In progress
+Need valid paired measurements of accuracy and unsupported assertions. Earlier multiple-choice dataset showed a ceiling. 11Q provides an exact-answer evidence sufficiency task (not general hallucination rate): 30 development and 20 held-out cases. Compare original and existing layer-0 normalization patch under identical prompting. Keep unresolved responses explicit. For general hallucinations, separately review free-form incident responses using evidence-grounded rubrics.
+
+PDE-33969 | In progress
+Completed activation capture, contrastive direction analysis and reversible interventions. Layer 20 candidate did not show a convincing causal improvement; earlier all-correct decision tasks had ceiling effects. 11Q trace captures pre-divergence MLP inputs/outputs for verified development failures across all 42 layers. Causal interventions against controls still needed. Do not mark a candidate direction as a proven cause.
+
+PDE-33970 | Pending
+Select an edit only after causal evidence. Derive a targeted correction in the actual quantized layer representation, verify local equivalence/restoration and compare against original and controls. Freeze the selected patch; create separate checkpoint only after the quality gates pass. A negative result may satisfy research acceptance, not a successful correction requirement. Never claim a permanent improvement before measurements.
+
+PDE-33971 | Pending
+Freeze settings before opening new held-out cases; benchmark original vs correction on identical prompts. Report accuracy, unsupported-claim rates, regressions, latency, token use, memory, delta in percentage points and edited parameter count. Do not select weights on held-out results.
+
+PDE-33344 | Parent remains in progress
+Measured 11P system-level optimization (20 questions x 3 repetitions per configuration):
+Metric                    Baseline P0    Combined P3
+Median latency             9.2703 s       2.4969 s  (-73.07%)
+P95 latency                9.8852 s       2.8746 s  (-70.92%)
+Average generated tokens   255.70         66.00     (-74.19%)
+Token limit hits           57/60          0/60
+Speedup                    1.00x          3.71x
+Token throughput           27.36          26.44 tokens/s
+Peak MLX memory            6719.21        6727.36 MiB
+Important: concise prompting alone took 2.5393 s median; patch alone took 9.2757 s. The large latency improvement is mainly shorter responses, not a demonstrated weight-space speedup. Semantic reliability not established.
+
+No Jira status was updated. Existing reports should be attached locally after verifying acceptance criteria. No new experiment results have been invented.

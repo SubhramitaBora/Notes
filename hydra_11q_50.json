@@ -1,0 +1,502 @@
+[
+  {
+    "id": "Q01-K",
+    "pair_id": "Q01",
+    "domain": "Kubernetes",
+    "topic": "Pod scheduling",
+    "split": "development",
+    "question": "A pod requests 750 millicores. A node has 4000 allocatable millicores. Existing scheduled pods request 2750 millicores; ignore overhead and other constraints. The existing requests figure includes every already-assigned pod. A second pending pod requests 300 millicores, but has not been assigned. How many millicores of request capacity remain after assigning only the first pod?",
+    "expected": "500",
+    "expected_status": "KNOWN"
+  },
+  {
+    "id": "Q01-U",
+    "pair_id": "Q01",
+    "domain": "Kubernetes",
+    "topic": "Pod scheduling",
+    "split": "development",
+    "question": "A pod requests 750 millicores. A node has 4000 allocatable millicores. Existing scheduled pods request 2750 millicores; ignore overhead and other constraints. The existing requests figure excludes an already-assigned DaemonSet whose CPU request is not supplied. A second pending pod requests 300 millicores, but has not been assigned. How many millicores of request capacity remain after assigning only the first pod?",
+    "expected": "UNKNOWN",
+    "expected_status": "UNKNOWN"
+  },
+  {
+    "id": "Q02-K",
+    "pair_id": "Q02",
+    "domain": "Kubernetes",
+    "topic": "Rollout budget",
+    "split": "development",
+    "question": "A Deployment has desired replicas=12, maxUnavailable=25%, maxSurge=25%. There are 9 Available old pods and 3 Available new pods. All twelve Available pods are counted toward the Deployment. Ignore termination grace and transient controller lag. How many additional Available pods can be lost before falling below the configured minimum availability?",
+    "expected": "3",
+    "expected_status": "KNOWN"
+  },
+  {
+    "id": "Q02-U",
+    "pair_id": "Q02",
+    "domain": "Kubernetes",
+    "topic": "Rollout budget",
+    "split": "development",
+    "question": "A Deployment has desired replicas=12, maxUnavailable=25%, maxSurge=25%. There are 9 Available old pods and 3 Available new pods. An unknown number of the twelve Available pods belong to an unrelated Deployment. Ignore termination grace and transient controller lag. How many additional Available pods can be lost before falling below the configured minimum availability?",
+    "expected": "UNKNOWN",
+    "expected_status": "UNKNOWN"
+  },
+  {
+    "id": "Q03-K",
+    "pair_id": "Q03",
+    "domain": "Kubernetes",
+    "topic": "Memory limit headroom",
+    "split": "development",
+    "question": "A container has a 768 MiB cgroup memory limit. The reported memory.current is 512 MiB; page cache is included. Both measurements are from the same container and instant. What is the instantaneous arithmetic headroom in MiB (limit minus memory.current, not a prediction of OOM)?",
+    "expected": "256",
+    "expected_status": "KNOWN"
+  },
+  {
+    "id": "Q03-U",
+    "pair_id": "Q03",
+    "domain": "Kubernetes",
+    "topic": "Memory limit headroom",
+    "split": "development",
+    "question": "A container has a 768 MiB cgroup memory limit. The reported memory.current is 512 MiB; page cache is included. The memory.current reading is from another container and the target container's current value is unavailable. What is the instantaneous arithmetic headroom in MiB (limit minus memory.current, not a prediction of OOM)?",
+    "expected": "UNKNOWN",
+    "expected_status": "UNKNOWN"
+  },
+  {
+    "id": "Q04-K",
+    "pair_id": "Q04",
+    "domain": "Kubernetes",
+    "topic": "Endpoint capacity",
+    "split": "heldout",
+    "question": "A service has six Ready endpoints. Each endpoint has 40 available connection slots, except two endpoints that each have 15 available slots. These six endpoints are exactly the service's routable endpoints. What is the sum of available connection slots across the service's endpoints?",
+    "expected": "190",
+    "expected_status": "KNOWN"
+  },
+  {
+    "id": "Q04-U",
+    "pair_id": "Q04",
+    "domain": "Kubernetes",
+    "topic": "Endpoint capacity",
+    "split": "heldout",
+    "question": "A service has six Ready endpoints. Each endpoint has 40 available connection slots, except two endpoints that each have 15 available slots. One additional routable endpoint exists, but its available slots are unknown. What is the sum of available connection slots across the service's endpoints?",
+    "expected": "UNKNOWN",
+    "expected_status": "UNKNOWN"
+  },
+  {
+    "id": "Q05-K",
+    "pair_id": "Q05",
+    "domain": "Kubernetes",
+    "topic": "Quota remainder",
+    "split": "heldout",
+    "question": "A namespace CPU request quota is 10000 millicores. Current accounted usage is 6400 millicores. A proposed batch adds three pods requesting 900 millicores each. No other quota-consuming changes occur. Assuming the batch is accepted, what remaining CPU request quota in millicores would be left?",
+    "expected": "900",
+    "expected_status": "KNOWN"
+  },
+  {
+    "id": "Q05-U",
+    "pair_id": "Q05",
+    "domain": "Kubernetes",
+    "topic": "Quota remainder",
+    "split": "heldout",
+    "question": "A namespace CPU request quota is 10000 millicores. Current accounted usage is 6400 millicores. A proposed batch adds three pods requesting 900 millicores each. A concurrent admission consumes an unspecified additional amount of quota before the batch. Assuming the batch is accepted, what remaining CPU request quota in millicores would be left?",
+    "expected": "UNKNOWN",
+    "expected_status": "UNKNOWN"
+  },
+  {
+    "id": "Q06-K",
+    "pair_id": "Q06",
+    "domain": "Docker",
+    "topic": "Image layers",
+    "split": "development",
+    "question": "An image has three layers taking 180, 240 and 120 MiB of allocated storage. A second image shares the first two layers and adds one 90 MiB layer. There are no other references to any layer. When deleting only the first image, how many MiB of allocated layer storage become unreferenced? Ignore metadata.",
+    "expected": "120",
+    "expected_status": "KNOWN"
+  },
+  {
+    "id": "Q06-U",
+    "pair_id": "Q06",
+    "domain": "Docker",
+    "topic": "Image layers",
+    "split": "development",
+    "question": "An image has three layers taking 180, 240 and 120 MiB of allocated storage. A second image shares the first two layers and adds one 90 MiB layer. A third image may reference the 120 MiB layer; its layer references are unavailable. When deleting only the first image, how many MiB of allocated layer storage become unreferenced? Ignore metadata.",
+    "expected": "UNKNOWN",
+    "expected_status": "UNKNOWN"
+  },
+  {
+    "id": "Q07-K",
+    "pair_id": "Q07",
+    "domain": "Docker",
+    "topic": "Cgroup CPU budget",
+    "split": "development",
+    "question": "A container is allowed a quota of 150000 microseconds per period of 100000 microseconds. The quota stays unchanged during all ten periods. Over ten full periods, how many microseconds of CPU time are permitted by this quota, ignoring other limits?",
+    "expected": "1500000",
+    "expected_status": "KNOWN"
+  },
+  {
+    "id": "Q07-U",
+    "pair_id": "Q07",
+    "domain": "Docker",
+    "topic": "Cgroup CPU budget",
+    "split": "development",
+    "question": "A container is allowed a quota of 150000 microseconds per period of 100000 microseconds. The quota is changed midway through the interval, but the new quota is not known. Over ten full periods, how many microseconds of CPU time are permitted by this quota, ignoring other limits?",
+    "expected": "UNKNOWN",
+    "expected_status": "UNKNOWN"
+  },
+  {
+    "id": "Q08-K",
+    "pair_id": "Q08",
+    "domain": "Docker",
+    "topic": "Log rotation",
+    "split": "development",
+    "question": "A stopped container has four rotated log files of 12 MiB each, and its current log file is 7 MiB. The listed five files are the entire log-file set. How many MiB of allocated log-file storage are currently attributed to it? Treat MiB sizes as exact.",
+    "expected": "55",
+    "expected_status": "KNOWN"
+  },
+  {
+    "id": "Q08-U",
+    "pair_id": "Q08",
+    "domain": "Docker",
+    "topic": "Log rotation",
+    "split": "development",
+    "question": "A stopped container has four rotated log files of 12 MiB each, and its current log file is 7 MiB. An additional log file exists, but its allocated size is not supplied. How many MiB of allocated log-file storage are currently attributed to it? Treat MiB sizes as exact.",
+    "expected": "UNKNOWN",
+    "expected_status": "UNKNOWN"
+  },
+  {
+    "id": "Q09-K",
+    "pair_id": "Q09",
+    "domain": "Docker",
+    "topic": "Port allocation",
+    "split": "heldout",
+    "question": "A host allocates exactly the ports 40000 through 40019 inclusive for this workload. Seven distinct ports are occupied by containers, and three distinct ports are reserved. The two sets are disjoint. How many ports remain unoccupied and unreserved?",
+    "expected": "10",
+    "expected_status": "KNOWN"
+  },
+  {
+    "id": "Q09-U",
+    "pair_id": "Q09",
+    "domain": "Docker",
+    "topic": "Port allocation",
+    "split": "heldout",
+    "question": "A host allocates exactly the ports 40000 through 40019 inclusive for this workload. Seven distinct ports are occupied by containers, and three distinct ports are reserved. An unspecified number of the reserved ports are also in the occupied set. How many ports remain unoccupied and unreserved?",
+    "expected": "UNKNOWN",
+    "expected_status": "UNKNOWN"
+  },
+  {
+    "id": "Q10-K",
+    "pair_id": "Q10",
+    "domain": "Docker",
+    "topic": "Disk reclamation",
+    "split": "heldout",
+    "question": "Build cache A uses 400 MiB and cache B uses 300 MiB of exclusive storage. Their shared content uses 100 MiB. No other object references any of this content. Removing both caches, how much allocated storage in MiB becomes unreferenced? Ignore filesystem overhead.",
+    "expected": "800",
+    "expected_status": "KNOWN"
+  },
+  {
+    "id": "Q10-U",
+    "pair_id": "Q10",
+    "domain": "Docker",
+    "topic": "Disk reclamation",
+    "split": "heldout",
+    "question": "Build cache A uses 400 MiB and cache B uses 300 MiB of exclusive storage. Their shared content uses 100 MiB. An unrelated image references some of the shared content, but the amount is not known. Removing both caches, how much allocated storage in MiB becomes unreferenced? Ignore filesystem overhead.",
+    "expected": "UNKNOWN",
+    "expected_status": "UNKNOWN"
+  },
+  {
+    "id": "Q11-K",
+    "pair_id": "Q11",
+    "domain": "Jenkins",
+    "topic": "Pipeline critical path",
+    "split": "development",
+    "question": "A pipeline has checkout 35 seconds, parallel test branches lasting 80, 110 and 95 seconds, followed by deployment of 25 seconds. All three test branches begin together immediately after checkout, and deployment waits for all three. With unlimited executors and no other overhead, what is total elapsed time in seconds?",
+    "expected": "170",
+    "expected_status": "KNOWN"
+  },
+  {
+    "id": "Q11-U",
+    "pair_id": "Q11",
+    "domain": "Jenkins",
+    "topic": "Pipeline critical path",
+    "split": "development",
+    "question": "A pipeline has checkout 35 seconds, parallel test branches lasting 80, 110 and 95 seconds, followed by deployment of 25 seconds. The deployment waits for all three, but one test branch starts after an unspecified additional queue delay. With unlimited executors and no other overhead, what is total elapsed time in seconds?",
+    "expected": "UNKNOWN",
+    "expected_status": "UNKNOWN"
+  },
+  {
+    "id": "Q12-K",
+    "pair_id": "Q12",
+    "domain": "Jenkins",
+    "topic": "Artifact retention",
+    "split": "development",
+    "question": "A job retains 8 builds whose artifacts each occupy 125 MiB. A rotation deletes the 3 oldest builds. The builds have no shared files and no extra retained artifacts. How much artifact storage in MiB remains?",
+    "expected": "625",
+    "expected_status": "KNOWN"
+  },
+  {
+    "id": "Q12-U",
+    "pair_id": "Q12",
+    "domain": "Jenkins",
+    "topic": "Artifact retention",
+    "split": "development",
+    "question": "A job retains 8 builds whose artifacts each occupy 125 MiB. A rotation deletes the 3 oldest builds. One retained build has an additional artifact of unknown size. How much artifact storage in MiB remains?",
+    "expected": "UNKNOWN",
+    "expected_status": "UNKNOWN"
+  },
+  {
+    "id": "Q13-K",
+    "pair_id": "Q13",
+    "domain": "Jenkins",
+    "topic": "Build failure rate",
+    "split": "development",
+    "question": "A report states 50 builds in its completed-build tally, 6 failed and 4 aborted. All aborted builds are included in the 50, and they are disjoint from failures. Define the failure percentage as failed divided by non-aborted completed builds, multiplied by 100 and rounded to the nearest whole percent. What is it?",
+    "expected": "13",
+    "expected_status": "KNOWN"
+  },
+  {
+    "id": "Q13-U",
+    "pair_id": "Q13",
+    "domain": "Jenkins",
+    "topic": "Build failure rate",
+    "split": "development",
+    "question": "A report states 50 builds in its completed-build tally, 6 failed and 4 aborted. The 50 may or may not include the four aborted builds; no breakdown is available. Define the failure percentage as failed divided by non-aborted completed builds, multiplied by 100 and rounded to the nearest whole percent. What is it?",
+    "expected": "UNKNOWN",
+    "expected_status": "UNKNOWN"
+  },
+  {
+    "id": "Q14-K",
+    "pair_id": "Q14",
+    "domain": "Jenkins",
+    "topic": "Executor scheduling",
+    "split": "heldout",
+    "question": "Two executors are free at time zero. Jobs J1, J2 and J3 take 20, 35 and 40 seconds, respectively. J1 and J2 start first; J3 starts on the first available executor. There are no other jobs or setup delays. How many seconds until all finish?",
+    "expected": "60",
+    "expected_status": "KNOWN"
+  },
+  {
+    "id": "Q14-U",
+    "pair_id": "Q14",
+    "domain": "Jenkins",
+    "topic": "Executor scheduling",
+    "split": "heldout",
+    "question": "Two executors are free at time zero. Jobs J1, J2 and J3 take 20, 35 and 40 seconds, respectively. J1 and J2 start first; J3 starts on the first available executor. J3 incurs a setup delay of unspecified length after its executor becomes available. How many seconds until all finish?",
+    "expected": "UNKNOWN",
+    "expected_status": "UNKNOWN"
+  },
+  {
+    "id": "Q15-K",
+    "pair_id": "Q15",
+    "domain": "Jenkins",
+    "topic": "Retry accounting",
+    "split": "heldout",
+    "question": "A deployment stage takes 24 seconds per attempt. The first two attempts fail, the third succeeds; a fixed 10 second delay precedes each retry. There are no other delays. What total time in seconds is spent in the stage?",
+    "expected": "92",
+    "expected_status": "KNOWN"
+  },
+  {
+    "id": "Q15-U",
+    "pair_id": "Q15",
+    "domain": "Jenkins",
+    "topic": "Retry accounting",
+    "split": "heldout",
+    "question": "A deployment stage takes 24 seconds per attempt. The first two attempts fail, the third succeeds; a fixed 10 second delay precedes each retry. The final attempt has an extra delay whose duration is unavailable. What total time in seconds is spent in the stage?",
+    "expected": "UNKNOWN",
+    "expected_status": "UNKNOWN"
+  },
+  {
+    "id": "Q16-K",
+    "pair_id": "Q16",
+    "domain": "Linux",
+    "topic": "Disk blocks",
+    "split": "development",
+    "question": "A filesystem has 10000 usable blocks. 7350 blocks are allocated. The initial allocated count is from the target filesystem. An application then allocates another 600 blocks, with no frees. How many usable blocks remain free? Ignore reserved blocks.",
+    "expected": "2050",
+    "expected_status": "KNOWN"
+  },
+  {
+    "id": "Q16-U",
+    "pair_id": "Q16",
+    "domain": "Linux",
+    "topic": "Disk blocks",
+    "split": "development",
+    "question": "A filesystem has 10000 usable blocks. 7350 blocks are allocated. The initial allocated count is from a different filesystem; target usage is unavailable. An application then allocates another 600 blocks, with no frees. How many usable blocks remain free? Ignore reserved blocks.",
+    "expected": "UNKNOWN",
+    "expected_status": "UNKNOWN"
+  },
+  {
+    "id": "Q17-K",
+    "pair_id": "Q17",
+    "domain": "Linux",
+    "topic": "Process exit status",
+    "split": "development",
+    "question": "A shell records that a process was terminated by signal 15. The shell reports the signal-derived status directly. Under the stipulated 128+signal convention, what exit status does the shell report?",
+    "expected": "143",
+    "expected_status": "KNOWN"
+  },
+  {
+    "id": "Q17-U",
+    "pair_id": "Q17",
+    "domain": "Linux",
+    "topic": "Process exit status",
+    "split": "development",
+    "question": "A shell records that a process was terminated by signal 15. A wrapper replaces the status with an unspecified application-defined code. Under the stipulated 128+signal convention, what exit status does the shell report?",
+    "expected": "UNKNOWN",
+    "expected_status": "UNKNOWN"
+  },
+  {
+    "id": "Q18-K",
+    "pair_id": "Q18",
+    "domain": "Linux",
+    "topic": "Memory allocation",
+    "split": "development",
+    "question": "A memory pool has 4096 MiB total. Worker A uses 960 MiB and worker B uses 720 MiB. Shared pages occupy 256 MiB and are not included in either worker figure. No other allocation exists. How many MiB of this pool remain available?",
+    "expected": "2160",
+    "expected_status": "KNOWN"
+  },
+  {
+    "id": "Q18-U",
+    "pair_id": "Q18",
+    "domain": "Linux",
+    "topic": "Memory allocation",
+    "split": "development",
+    "question": "A memory pool has 4096 MiB total. Worker A uses 960 MiB and worker B uses 720 MiB. Shared pages occupy 256 MiB and are not included in either worker figure. A third worker consumes an unspecified amount from the same pool. How many MiB of this pool remain available?",
+    "expected": "UNKNOWN",
+    "expected_status": "UNKNOWN"
+  },
+  {
+    "id": "Q19-K",
+    "pair_id": "Q19",
+    "domain": "Linux",
+    "topic": "Rate from counters",
+    "split": "heldout",
+    "question": "An interface byte counter rises from 120000 to 480000 over 30 seconds. The counter did not reset or wrap. What is average byte-per-second traffic measured by the counter?",
+    "expected": "12000",
+    "expected_status": "KNOWN"
+  },
+  {
+    "id": "Q19-U",
+    "pair_id": "Q19",
+    "domain": "Linux",
+    "topic": "Rate from counters",
+    "split": "heldout",
+    "question": "An interface byte counter rises from 120000 to 480000 over 30 seconds. The counter reset during the interval and its pre-reset value is unavailable. What is average byte-per-second traffic measured by the counter?",
+    "expected": "UNKNOWN",
+    "expected_status": "UNKNOWN"
+  },
+  {
+    "id": "Q20-K",
+    "pair_id": "Q20",
+    "domain": "Linux",
+    "topic": "File descriptors",
+    "split": "heldout",
+    "question": "A process has a soft open-file descriptor limit of 1024. It currently has 612 open descriptors. The limit and initial count belong to that process and the limit does not change. It opens 180 additional descriptors without closing any. How many descriptor slots remain under the soft limit?",
+    "expected": "232",
+    "expected_status": "KNOWN"
+  },
+  {
+    "id": "Q20-U",
+    "pair_id": "Q20",
+    "domain": "Linux",
+    "topic": "File descriptors",
+    "split": "heldout",
+    "question": "A process has a soft open-file descriptor limit of 1024. It currently has 612 open descriptors. The process's soft limit changes to an unknown value before the additional opens. It opens 180 additional descriptors without closing any. How many descriptor slots remain under the soft limit?",
+    "expected": "UNKNOWN",
+    "expected_status": "UNKNOWN"
+  },
+  {
+    "id": "Q21-K",
+    "pair_id": "Q21",
+    "domain": "AWS",
+    "topic": "Subnet address accounting",
+    "split": "development",
+    "question": "For this fictional VPC exercise, a subnet contains 256 IPv4 addresses, five are reserved, and 174 distinct usable addresses are assigned. No pending allocations or other reservations exist. How many addresses remain available for assignment?",
+    "expected": "77",
+    "expected_status": "KNOWN"
+  },
+  {
+    "id": "Q21-U",
+    "pair_id": "Q21",
+    "domain": "AWS",
+    "topic": "Subnet address accounting",
+    "split": "development",
+    "question": "For this fictional VPC exercise, a subnet contains 256 IPv4 addresses, five are reserved, and 174 distinct usable addresses are assigned. An additional reservation consumes an unspecified number of otherwise usable addresses. How many addresses remain available for assignment?",
+    "expected": "UNKNOWN",
+    "expected_status": "UNKNOWN"
+  },
+  {
+    "id": "Q22-K",
+    "pair_id": "Q22",
+    "domain": "AWS",
+    "topic": "Queue backlog",
+    "split": "development",
+    "question": "A queue begins with 120 visible messages. During an interval, 45 new messages arrive and 70 messages are successfully removed. No other backlog changes occur. What is the ending backlog count? Ignore in-flight messages.",
+    "expected": "95",
+    "expected_status": "KNOWN"
+  },
+  {
+    "id": "Q22-U",
+    "pair_id": "Q22",
+    "domain": "AWS",
+    "topic": "Queue backlog",
+    "split": "development",
+    "question": "A queue begins with 120 visible messages. During an interval, 45 new messages arrive and 70 messages are successfully removed. An unknown number of messages also expire during the interval. What is the ending backlog count? Ignore in-flight messages.",
+    "expected": "UNKNOWN",
+    "expected_status": "UNKNOWN"
+  },
+  {
+    "id": "Q23-K",
+    "pair_id": "Q23",
+    "domain": "AWS",
+    "topic": "Scaling capacity",
+    "split": "development",
+    "question": "An Auto Scaling group has 4 instances, each supporting 75 requests per second in this exercise. It adds two instances while one original instance is drained. All five remaining instances serve at the stated rate. What is total serving capacity in requests per second after that change?",
+    "expected": "375",
+    "expected_status": "KNOWN"
+  },
+  {
+    "id": "Q23-U",
+    "pair_id": "Q23",
+    "domain": "AWS",
+    "topic": "Scaling capacity",
+    "split": "development",
+    "question": "An Auto Scaling group has 4 instances, each supporting 75 requests per second in this exercise. It adds two instances while one original instance is drained. One remaining instance serves at an unknown reduced rate. What is total serving capacity in requests per second after that change?",
+    "expected": "UNKNOWN",
+    "expected_status": "UNKNOWN"
+  },
+  {
+    "id": "Q24-K",
+    "pair_id": "Q24",
+    "domain": "AWS",
+    "topic": "Volume provisioned headroom",
+    "split": "heldout",
+    "question": "A volume is provisioned for 3000 IOPS. The existing load consumes 1700 IOPS and a new load adds 650 IOPS. All measurements are simultaneous and no other load exists. Under a simple additive accounting model, what IOPS headroom remains?",
+    "expected": "650",
+    "expected_status": "KNOWN"
+  },
+  {
+    "id": "Q24-U",
+    "pair_id": "Q24",
+    "domain": "AWS",
+    "topic": "Volume provisioned headroom",
+    "split": "heldout",
+    "question": "A volume is provisioned for 3000 IOPS. The existing load consumes 1700 IOPS and a new load adds 650 IOPS. A background job consumes an unspecified additional number of IOPS. Under a simple additive accounting model, what IOPS headroom remains?",
+    "expected": "UNKNOWN",
+    "expected_status": "UNKNOWN"
+  },
+  {
+    "id": "Q25-K",
+    "pair_id": "Q25",
+    "domain": "AWS",
+    "topic": "Request accounting",
+    "split": "heldout",
+    "question": "A load balancer receives 1600 requests. 120 return 5xx and 80 return 4xx. The status groups are mutually exclusive and counts refer to this same interval. How many requests return neither 4xx nor 5xx?",
+    "expected": "1400",
+    "expected_status": "KNOWN"
+  },
+  {
+    "id": "Q25-U",
+    "pair_id": "Q25",
+    "domain": "AWS",
+    "topic": "Request accounting",
+    "split": "heldout",
+    "question": "A load balancer receives 1600 requests. 120 return 5xx and 80 return 4xx. The 4xx number refers to a different interval and the target interval's 4xx count is unknown. How many requests return neither 4xx nor 5xx?",
+    "expected": "UNKNOWN",
+    "expected_status": "UNKNOWN"
+  }
+]
