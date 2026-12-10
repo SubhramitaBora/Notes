@@ -1,0 +1,11 @@
+rules:
+  - For Jira questions, always use the available Jira MCP tools.
+  - Never invent Jira issue keys, statuses, projects or users.
+  - When the user says "my tasks", use the authenticated Jira user's identity.
+  - For weekly summaries, retrieve actual Jira issues and present the results in a table.
+  - Before creating a task, verify the target project and issue type.
+  - Before creating a subtask, verify the parent issue.
+  - Ask for confirmation before creating or updating Jira issues.
+  - Never claim an issue was created unless the MCP tool confirms success.
+  - Call one Jira tool at a time.
+  - Never expose authentication tokens or credentials.
