@@ -1,0 +1,46 @@
+# EDIT: node list, gateway URL, traffic mix.
+# One entry per mini. A cluster is ONE entry (rank 0 URL) with minis: 4.
+# model    = name used in LiteLLM (must match gateway.mix)
+# model_id = id the mini itself expects (check: curl http://<mini>:<port>/v1/models)
+nodes:
+  - {name: mini-01, model: gemma-4b,  model_id: CHANGE_ME, url: "http://10.0.0.1:8080/v1"}
+  - {name: mini-02, model: gemma-12b, model_id: CHANGE_ME, url: "http://10.0.0.2:8080/v1"}
+  - {name: mini-03, model: qwen-9b,   model_id: CHANGE_ME, url: "http://10.0.0.3:8080/v1"}
+  - {name: cluster-a, model: qwen-27b, model_id: CHANGE_ME, url: "http://10.0.0.10:8080/v1", minis: 4}
+  - {name: cluster-b, model: qwen-27b, model_id: CHANGE_ME, url: "http://10.0.0.20:8080/v1", minis: 4}
+
+gateway:
+  url: "http://10.0.0.100:4000/v1"
+  api_key_env: LITELLM_API_KEY      # export this; never put the key here
+  mix: {gemma-4b: 25, gemma-12b: 25, qwen-9b: 30, qwen-27b: 20}   # % of users; use real LiteLLM logs
+  extra_body: {}                    # {disable_fallbacks: true} to stop fallback hiding a weak model
+
+profiles:                           # what a user does
+  chat:  {prompt_tokens: 500,  output_tokens: 250, think_s: 30, ttft_s: 3,  share: 70}
+  agent: {prompt_tokens: 4000, output_tokens: 300, think_s: 5,  ttft_s: 10, share: 30}
+
+slo:
+  good_fraction: 0.95               # share of requests that must meet the targets
+  max_error_rate: 0.01
+  min_tps: 8                        # decode tok/s each user must get
+  per_model:
+    gemma-12b: {min_tps: 5}
+    qwen-27b:  {min_tps: 5}
+
+nodes_test:
+  levels: [1, 2, 4, 8, 16]          # requests in flight; stops at first fail, then narrows
+  seconds_per_level: 60
+  min_requests_per_worker: 3
+  stagger_s: 0.5
+  parallel_nodes: 21                # 1 = one mini at a time
+
+system_test:
+  user_levels: [10, 25, 50, 100, 150, 200]
+  seconds_per_level: 240
+  min_samples_per_model: 20
+
+headroom: 0.7                       # safety margin on estimated users
+unique_prompts: true                # false = allow prefix-cache hits
+timeout_s: 180
+cooldown_s: 10
+abort_error_rate: 0.5
